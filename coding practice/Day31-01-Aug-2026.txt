@@ -1,0 +1,28 @@
+### Install nginx on the pathnex server
+
+--- 
+- name: Install Nginx Server
+  hosts: all
+  become: yes
+ 
+  tasks:
+  - name: Install nginx
+    yum:
+     name: Nginx
+     state: present
+     enabled: yes
+
+
+
+### Docker installation and Running first container
+
+sudo yum install docker -y 
+docker --version
+
+docker run -d --name docker-container hello-world 
+
+
+#Dockerfile
+
+FROM ubuntu:22.04
+CMD ["echo", "Hello Pathnex"]
