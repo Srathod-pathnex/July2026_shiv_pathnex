@@ -1,0 +1,365 @@
+# Day 30 — SPEED TYPING (LEVEL 3)
+
+(TOTAL TIME- 13.5 Minutes)
+
+---
+- name: Create Pathnex Admin User
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Create user
+      user:
+        name: pathnex-admin
+        shell: /bin/bash
+        state: present
+
+    - name: Create .ssh directory
+      file:
+        path: /home/pathnex-admin/.ssh
+        state: directory
+        owner: pathnex-admin
+        group: pathnex-admin
+        mode: '0700'
+
+    - name: Add SSH public key
+      copy:
+        src: ~/.ssh/pathnex-j.pub
+        dest: /home/pathnex-admin/.ssh/authorized_keys
+        owner: pathnex-admin
+        group: pathnex-admin
+        mode: '0600'
+
+
+
+---
+- name" Create Pathnex Admin User
+  hosts: all
+  become: yes
+  
+  tasks: 
+   - name: Create User
+     user:
+       name: pathnex-admin
+       shell: /bin/bash
+       state: present
+     
+   - name: Create  .ssh directory
+     file:
+       pathe: /home/pathnex-admin/.ssh
+       owner: pathnex-admin
+       group: pathnex-admin
+       mode: '0700'
+   - name: Add SSh public key
+     copy:
+       src: ~/.ssh/pathnex-j.pub
+       dest: /home/pathnex-admin/.ssh/authorized_keys
+       owner: pathnex-admin
+       group: pathnex-admin
+       mode: '0600'
+(5-minutes)
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "server" {
+  ami           = "ami-020cba7c55df1f615" # Ubuntu 24.04 (us-east-1)
+  instance_type = "t2.micro"
+  key_name      = "pathnex-j"
+
+  tags = {
+    Name    = "Pathnex-Server"
+    Project = "Pathnex-Training"
+  }
+}
+
+provider "aws" {
+	region = "us-east-1"
+}
+resource "aws_instance" "server" {
+	ami		 = "ami-020cba7c55df1f615"
+	intsance_name	 = "t2.micro"
+	key_name	 = "pathnex-j"
+	
+	tags = {
+		name	 = "pathnex-server"
+                project	 = "pathnex-training"
+	}
+}
+
+(2-min)
+
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 803.82.20.96 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+
+apiVersion: apps/v1
+kind: deployment
+metadata:
+  name: mginx-deployment
+ 
+spec: 
+  replicas: 2
+  selector:
+    matchlabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        apps: nginx
+    spec: 
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPorts: 803.82.20.96 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+(3 min)
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+
+spec:
+  selector:
+    app: nginx
+
+  type: ClusterIP
+
+  ports:
+  - port: 80
+    targetPort: 80
+
+
+
+apiversion: v1
+kind: service
+metadata:
+  name: nginx-service
+spec: 
+  selector:
+    app: ngimx
+  type: ClusterIP
+  ports:
+  - ports: 80
+    targetPort: 80
+
+
+(90 secomds)
+
+#!/bin/bash
+
+echo "1) IP"
+echo "2) Disk"
+echo "3) Memory"
+
+read -p "Choose an option: " choice
+
+case $choice in
+1)
+    hostname -I
+    ;;
+2)
+    df -h
+    ;;
+3)
+    free -h
+    ;;
+*)
+    echo "Invalid option"
+    ;;
+esac
+
+
+
+#!/bin/bash
+echo "1) IP"
+echo "2) Disk"
+echo "3) Memory"
+
+read -p "Choose an option: " choice
+
+case $choice
+
+1) 
+	hostane -I
+	;;
+2)
+	df -h
+	;;
+3)	
+	free -h 
+	;;
+*)
+        echo "Invalid option"
+	;;
+esac
+
+(3 mimutes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
