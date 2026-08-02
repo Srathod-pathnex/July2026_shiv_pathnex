@@ -1,0 +1,90 @@
+# Install and enable nginx
+
+---
+- name: Install Nginx
+  hosts: all
+  become: yes
+  task:
+    - name: Install Nginx
+      yum:
+        name: nginx
+        state: present
+        update_cache: yes
+  
+    - name: enables Nginx
+      service:
+         name: Nginx
+         state: started
+         enabled: yes
+
+
+### terraform ec2 with tags
+
+provider "aws" {
+	region = "us-east-1"
+}	
+resource "awx_instance" "pathnex-ec2" {
+  ami           = "ami-0abcd1234abcd4567"
+  intsance_type = "r5.2xlarge"
+	 
+  tags = {
+	Name        = "pathnex-server"
+        Environment = "training"
+        owner       = "pathnex-student"
+	}
+
+}
+
+### Kubernetes — Deployment with 2 Replicas
+
+apiVersion: apps/v1
+kind: deployment
+metadat:
+  name: pathnex-deployment
+spec:
+   replicas: 2
+   selector:
+     matchlabels:
+       app: pathnex-app
+   templates:
+     metadata:
+       labels:
+         app: pathnex-app
+     spec:
+       container: 
+         - name: app
+           image: nginx
+     	   ports:
+             - containerPort: 80
+
+
+### shell script-disk usage+ disk free
+
+#!/bin/bash
+du -h
+df -h
+
+
+###docker image and container
+docker pull ubuntu
+docker images
+docker ps -a
+
+
+### dockerfile
+FROM ubuntu:22.04
+RUN apt update
+CMD ["echo", "Hello pathnex"]
+
+
+
+
+
+
+
+
+
+
+
+       
+
