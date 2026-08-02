@@ -1,0 +1,33 @@
+# Day 29 — Real-World Mini Project
+
+Complete the following
+###
+
+completed writing all the file of the project in the folowing sequence;
+
+
+
+Day29-Project/
+│
+├── terraform/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── terraform.tfvars
+│
+├── ansible/
+│   ├── inventory
+│   ├── nginx.yml
+│   └── index.html
+│
+├── kubernetes/
+│   ├── deployment.yaml
+│   ├── pvc.yaml
+│   └── service.yaml
+│
+├── scripts/
+│   └── system_check.sh
+│
+├── Jenkinsfile
+
+### All the files in the Day29 folder

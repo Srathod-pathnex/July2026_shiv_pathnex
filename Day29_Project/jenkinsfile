@@ -1,0 +1,57 @@
+pipeline {
+
+    agent any
+
+    environment {
+
+        INSTITUTE_NAME = "Pathnex"
+        TEAM = "DevOps"
+        ENV = "prod"
+        PROJECT = "Pathnex-Training"
+
+    }
+
+    stages {
+
+        stage('Infrastructure') {
+
+            steps {
+
+                dir('terraform') {
+
+                    sh 'terraform init'
+                    sh 'terraform apply -auto-approve'
+
+                }
+
+            }
+
+        }
+
+        stage('App Deployment') {
+
+            steps {
+
+                sh 'ansible-playbook -i ansible/inventory ansible/nginx.yml'
+
+                sh 'kubectl apply -f kubernetes/'
+
+            }
+
+        }
+
+        stage('Monitoring Checks') {
+
+            steps {
+
+                sh 'chmod +x scripts/system_check.sh'
+
+                sh './scripts/system_check.sh'
+
+            }
+
+        }
+
+    }
+
+}

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: deployment
+
+metadata:
+  name: nginx
+
+spec:
+  
+  replicas: 2
+
+  selector:
+    matchlabels:
+      app: nginx
+
+  templates:
+    metadata:
+      labels:
+        app: nginx
+
+    containers:
+    - name: nginx
+      image: nginx
+      ports: 
+      - containerPort: 80
+      volumeMounts:
+      - mountPath: /usr/share/nginx/html
+        name: html
+
+    volumes:
+    - name: html
+      PersistentVolumeCliam:
+        cliamName: nginx-pvc    
