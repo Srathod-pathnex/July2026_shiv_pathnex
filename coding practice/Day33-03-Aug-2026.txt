@@ -1,0 +1,127 @@
+### create pathnex-admin user
+--- 
+- name: create pathnex user
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create User 
+      user:
+        name: pathnex-user
+        shell: /bin/bash
+
+
+###terraform security group
+
+provider "aws" {
+	region = "us-east-1" 
+}
+
+resource "aws_security_group" "pathnexsg" {
+	name = pathnex5g
+        description = "pathnex sg for SSH"
+}
+	ingress{
+
+	  from_port  = 22
+          to_port    = 22
+          protocol   = "tcp"
+          cidr_block = "["0.0.0.0/0"]
+}
+
+resourece "aws_instance" "pathnexec2" {
+	name = "pathnexec2"
+        instance_type = "t2micro"
+	vpc_security_group_id = ["aws_security_group.PathnexSG.id"]
+ 	tags = {
+	  name = "pathnex-Ec2"
+	}
+}
+
+##  Kubernetes — Add Environment Variables
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pathnex-env-pod
+spec:
+  containers:
+    - name: app
+      image: nginx
+      env:
+        - name: APP_ENV
+          value: "production"
+
+
+### Shell Script — Check File Exists
+
+#!/bin/bash
+FILE="/tmp/pathnex.txt"
+
+if [ -f "$FILE" ]; then
+  echo "File exists"
+else
+  echo "File does not exist"
+fi
+
+
+# NodeJS Build
+### Jenkins Pipeline — NodeJS Build
+You will learn how to **install dependencies, run tests, and build a NodeJS project**.
+
+pipeline {
+    agent any
+    tools {
+        nodejs 'NodeJS-16'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/Pathnex/sample-node-app.git'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+        stage('Run Tests') {
+            steps {
+                sh 'npm test'
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+    }
+}
+
+### GitLab CI — NodeJS Build
+
+stages:
+  - install
+  - test
+  - build
+
+node-install:
+  stage: install
+  image: node:16
+  script:
+    - git clone https://github.com/Pathnex/sample-node-app.git
+    - cd sample-node-app
+    - npm install
+
+node-test:
+  stage: test
+  image: node:16
+  script:
+    - cd sample-node-app
+    - npm test
+
+node-build:
+  stage: build
+  image: node:16
+  script:
+    - cd sample-node-app
+    - npm run build
