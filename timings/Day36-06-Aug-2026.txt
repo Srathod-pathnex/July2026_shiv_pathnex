@@ -1,0 +1,1 @@
+completd todays task of debugging and terraform and docker discussion
