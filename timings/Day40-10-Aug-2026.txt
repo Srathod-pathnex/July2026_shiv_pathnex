@@ -1,0 +1,1 @@
+completed todays code with understanding and descussion of k8s and question
